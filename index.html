@@ -169,98 +169,124 @@
     </section>
   </main>
 
-  <!-- Barra flotante del Carrito -->
-  <div id="carrito-flotante"
-    class="fixed bottom-4 right-4 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl z-40 flex items-center gap-3 hidden border border-slate-800">
-    <div>
-      <p class="text-xs text-slate-400">Pedido actual:</p>
-      <span id="contador-carrito" class="font-bold text-emerald-400">0 producto(s)</span>
-    </div>
-    <button id="btn-vaciar-carrito" title="Vaciar pedido"
-      class="bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
-      Vaciar
-    </button>
-    <button id="btn-enviar-whatsapp"
-      class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
-      Enviar pedido por WhatsApp 📱
-    </button>
-  </div>
-  <!-- Footer detallado -->
-  <footer class="footer-contenedor">
-    <div class="mx-auto mb-20 grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-4">
-      <!-- columna 1 Marca -->
-      <div class="space-y-3">
-        <a href="index.html" class="flex items-center gap-2 text-lg font-bold text-white">
-          <span class="text-emerald-500">🩺</span> CuidadoEnfermero
-        </a>
-        <p class="text-xs leading-relaxed text-slate-400">
-          Atención de Enfermería Profesional, cuidado de alta complejidad y
-          Insumos Hospitalarios a domicilio.
-        </p>
-      </div>
-      <!-- Columna 2 Navegación Rápida -->
-      <div>
-        <h4 class="mb-3 text-xs font-semibold tracking-wider text-white uppercase">
-          Navegación
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="index.html" class="footer-link">Inicio</a></li>
-          <li>
-            <a href="pages/servicios.html" class="footer-link">Servicios</a>
-          </li>
-          <li>
-            <a href="pages/insumos.html" class="footer-link">Insumos</a>
-          </li>
-          <li><a href="pages/sobre-nosotros.html" class="footer-link">Sobre nosotros</a></li>
+  <<!-- Barra flotante del Carrito con Resumen Desplegable -->
+    <div id="carrito-flotante"
+      class="fixed bottom-4 right-4 z-40 hidden w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-slate-800 bg-slate-900 text-white shadow-2xl">
 
-          <li>
-            <a href="pages/formacion.html" class="footer-link">Formación & Títulos</a>
-          </li>
-          <li><a href="pages/articulos-varios.html" class="footer-link">Articulos Varios</a></li>
+      <!-- Panel desplegable con la lista de productos (oculto por defecto) -->
+      <div id="panel-detalle-carrito" class="hidden border-b border-slate-800 p-4">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold tracking-wider text-slate-400 uppercase">Detalle del pedido</span>
+          <button id="btn-cerrar-detalle" type="button" class="cursor-pointer text-xs text-slate-400 hover:text-white">
+            Cerrar ✕
+          </button>
+        </div>
+        <ul id="lista-carrito" class="max-h-48 space-y-2 overflow-y-auto pr-1 text-xs">
+          <!-- Los ítems se generan desde js/carrito.js -->
         </ul>
       </div>
-      <!-- Columna 3 Especialidades -->
-      <div>
-        <h4 class="mb-3 text-xs font-semibold tracking-wider text-white uppercase">
-          Especialidades
-        </h4>
-        <ul class="space-y-2 text-xs text-slate-400">
-          <li>Cuidados Intensivos / UTI</li>
-          <li>Internación Domiciliaria</li>
-          <li>Curaciones Complejas</li>
-          <li>Monitoreo Multiparamétrico</li>
-        </ul>
-      </div>
-      <!-- Columna 4 Contacto Rápido -->
-      <div>
-        <h4 class="mb-3 text-xs font-semibold tracking-wider text-white uppercase">
-          Contacto
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li class="flex items-center gap-2">
-            <span>📍</span> Buenos Aires, Argentina
-          </li>
-          <li class="gap2 flex items-center">
-            <span>💬</span>
-            <a href="https://wa.me/#" target="_blank" class="footer-link">Atención vía WhatsApp</a>
-          </li>
-          <li>
-            <a href="pages/contacto.html"
-              class="mt-2 inline-block rounded-lg border border-emerald-500/30 bg-emerald-600/20 px-3 py-1.5 text-xs font-medium text-emerald-400 transition hover:bg-emerald-600/30">
-              Enviar Consulta →
-            </a>
-          </li>
-        </ul>
+
+      <!-- Barra principal siempre visible cuando hay productos -->
+      <div class="flex items-center justify-between gap-2 p-4">
+        <div>
+          <p class="text-xs text-slate-400">Pedido actual:</p>
+          <div class="flex items-center gap-2">
+            <span id="contador-carrito" class="font-bold text-emerald-400">0 producto(s)</span>
+            <button id="btn-toggle-detalle" type="button"
+              class="cursor-pointer rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-emerald-300 transition hover:bg-slate-700">
+              Ver detalle ▲
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-vaciar-carrito" type="button" title="Vaciar pedido"
+            class="cursor-pointer rounded-xl bg-slate-800 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-red-500/20 hover:text-red-400">
+            Vaciar
+          </button>
+          <button id="btn-enviar-whatsapp" type="button"
+            class="cursor-pointer rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-emerald-400 sm:text-sm">
+            Enviar 📱
+          </button>
+        </div>
       </div>
     </div>
-    <!-- Desarrollado por Flo.luigi85@gmail.com -->
-    <div
-      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
-      <p>© 2026 CuidadoEnfermero. Todos los derechos reservados.</p>
-      <p>Diseñado HTML & Tailwind CSS</p>
-    </div>
-  </footer>
-  <script type="module" src="./js/main.js"></script>
+    <!-- Footer detallado -->
+    <footer class="footer-contenedor">
+      <div class="mx-auto mb-20 grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-4">
+        <!-- columna 1 Marca -->
+        <div class="space-y-3">
+          <a href="index.html" class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="text-emerald-500">🩺</span> CuidadoEnfermero
+          </a>
+          <p class="text-xs leading-relaxed text-slate-400">
+            Atención de Enfermería Profesional, cuidado de alta complejidad y
+            Insumos Hospitalarios a domicilio.
+          </p>
+        </div>
+        <!-- Columna 2 Navegación Rápida -->
+        <div>
+          <h4 class="mb-3 text-xs font-semibold tracking-wider text-white uppercase">
+            Navegación
+          </h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html" class="footer-link">Inicio</a></li>
+            <li>
+              <a href="pages/servicios.html" class="footer-link">Servicios</a>
+            </li>
+            <li>
+              <a href="pages/insumos.html" class="footer-link">Insumos</a>
+            </li>
+            <li><a href="pages/sobre-nosotros.html" class="footer-link">Sobre nosotros</a></li>
+
+            <li>
+              <a href="pages/formacion.html" class="footer-link">Formación & Títulos</a>
+            </li>
+            <li><a href="pages/articulos-varios.html" class="footer-link">Articulos Varios</a></li>
+          </ul>
+        </div>
+        <!-- Columna 3 Especialidades -->
+        <div>
+          <h4 class="mb-3 text-xs font-semibold tracking-wider text-white uppercase">
+            Especialidades
+          </h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li>Cuidados Intensivos / UTI</li>
+            <li>Internación Domiciliaria</li>
+            <li>Curaciones Complejas</li>
+            <li>Monitoreo Multiparamétrico</li>
+          </ul>
+        </div>
+        <!-- Columna 4 Contacto Rápido -->
+        <div>
+          <h4 class="mb-3 text-xs font-semibold tracking-wider text-white uppercase">
+            Contacto
+          </h4>
+          <ul class="space-y-2 text-xs">
+            <li class="flex items-center gap-2">
+              <span>📍</span> Buenos Aires, Argentina
+            </li>
+            <li class="gap2 flex items-center">
+              <span>💬</span>
+              <a href="https://wa.me/#" target="_blank" class="footer-link">Atención vía WhatsApp</a>
+            </li>
+            <li>
+              <a href="pages/contacto.html"
+                class="mt-2 inline-block rounded-lg border border-emerald-500/30 bg-emerald-600/20 px-3 py-1.5 text-xs font-medium text-emerald-400 transition hover:bg-emerald-600/30">
+                Enviar Consulta →
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- Desarrollado por Flo.luigi85@gmail.com -->
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+        <p>© 2026 CuidadoEnfermero. Todos los derechos reservados.</p>
+        <p>Diseñado HTML & Tailwind CSS</p>
+      </div>
+    </footer>
+    <script type="module" src="./js/main.js"></script>
 </body>
 
 </html>
