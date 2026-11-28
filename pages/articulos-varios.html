@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon1.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artículos Varios | CuidadoEnfermero</title>
+    <link rel="stylesheet" href="../dist/output.css" />
+</head>
+
+<body class="body-di">
+    <!-- Encabezado y Navegación -->
+    <header class="header-contenedor">
+        <div class="header-envuelve">
+            <a href="../index.html" class="logo-marca">
+                <span class="text-xl">🩺</span>
+                CuidadoEnfermero
+            </a>
+            <button id="menu-btn" class="lg:hidden cursor-pointer text-2xl p-2 text-slate-700 focus:outline-none">
+                ☰
+            </button>
+            <nav class="lg:w-auto">
+                <ul id="menu"
+                    class="hidden md:flex flex-col md:flex-row items-center justify-center gap-3 py-6 px-6 md:py-0 absolute md:static top-full left-0 w-full bg-white md:bg-transparent shadow-xl md:shadow-none border-b border-emerald-100 md:border-none text-center">
+                    <li class="w-full lg:w-auto"><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li class="w-full lg:w-auto"><a href="servicios.html" class="nav-link">Servicios</a></li>
+                    <li class="w-full lg:w-autoo"><a href="insumos.html" class="nav-link">Insumos</a></li>
+
+                    <li class="w-full lg:w-auto"><a href="sobre-nosotros.html" class="nav-link">Sobre nosotros</a></li>
+                    <li class="w-full lg:w-auto"><a href="formacion.html" class="nav-link">Formación</a></li>
+                    <li class="w-full lg:w-auto"><a href="articulos-varios.html"
+                            class="nav-link nav-link-active">Artículos Varios</a>
+                    </li>
+                    <li class="w-full lg:w-auto"><a href="contacto.html" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal: Catálogo API -->
+    <main class="py-12">
+        <section class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span
+                    class="inline-block rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 text-xs font-semibold tracking-wider text-emerald-700 uppercase mb-3">
+                    Artículos Varios
+                </span>
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">Catálogo Dinámico</h1>
+                <p class="text-slate-600">Productos cargados dinámicamente mediante API REST.</p>
+            </div>
+
+            <p id="estado-api" class="text-center text-sm text-slate-500 mb-6">
+                Cargando productos...
+            </p>
+
+            <div id="catalogo-api" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- Modal Lightbox -->
+        <div id="modal-imagen"
+            class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+            <div class="relative max-w-3xl w-full">
+                <button id="cerrar-modal"
+                    class="absolute -top-10 right-0 text-white text-3xl font-bold cursor-pointer hover:text-emerald-400">×</button>
+                <img id="imagen-modal-src" src="" alt="Vista ampliada"
+                    class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl">
+            </div>
+        </div>
+
+    </main>
+    <!-- Barra flotante del Carrito -->
+    <div id="carrito-flotante"
+        class="fixed bottom-4 right-4 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl z-40 flex items-center gap-3 hidden border border-slate-800">
+        <div>
+            <p class="text-xs text-slate-400">Pedido actual:</p>
+            <span id="contador-carrito" class="font-bold text-emerald-400">0 producto(s)</span>
+        </div>
+        <button id="btn-vaciar-carrito" title="Vaciar pedido"
+            class="bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+            Vaciar
+        </button>
+        <button id="btn-enviar-whatsapp"
+            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+            Enviar pedido por WhatsApp 📱
+        </button>
+    </div>
+    <!-- Footer -->
+    <footer class="footer-contenedor">
+        <div
+            class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+            <p>© 2026 CuidadoEnfermero. Todos los derechos reservados.</p>
+            <p>Diseñado HTML & Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/main.js"></script>
+</body>
+
+</html>

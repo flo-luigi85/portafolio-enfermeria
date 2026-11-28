@@ -7,32 +7,47 @@
 }
 
 @layer components {
-  /* 1. Header y Navegación */
   
+ /* 0. Base del Body */
+  .body-di {
+    @apply flex min-h-screen flex-col overflow-x-clip bg-slate-50 text-slate-700 antialiased;
+  }
+
+  /* 1. Header y Navegación */
   .header-contenedor {
     @apply sticky top-0 z-50 w-full border-b border-emerald-100 bg-white/90 shadow-sm backdrop-blur-md;
   }
 
-.header-envuelve {
-  @apply mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-4 md:flex-row;
-}
-  
-
   .header-envuelve {
-    @apply mx-auto flex max-w-6xl flex-row items-center justify-between px-6 py-4;
+    @apply mx-auto flex max-w-7xl flex-row items-center justify-between px-4 py-4 sm:px-6;
   }
 
   .logo-marca {
     @apply flex items-center gap-2 text-xl font-bold text-emerald-700;
   }
 
-  
-  .nav-link {
-    @apply inline-block rounded-xl px-4 py-2 font-medium text-slate-700 transition hover:bg-emerald-100 md:block md:w-auto md:bg-transparent;
+  .menu-btn {
+    @apply cursor-pointer p-2 text-2xl text-slate-700 focus:outline-none lg:hidden;
   }
-  
+
+  .nav-contenedor {
+    @apply lg:w-auto;
+  }
+
+  .nav-menu {
+    @apply absolute top-full left-0 hidden w-full flex-col items-center justify-center gap-2 border-b border-emerald-100 bg-white px-6 py-6 text-center shadow-xl lg:static lg:flex lg:flex-row lg:border-none lg:bg-transparent lg:py-0 lg:shadow-none xl:gap-3;
+  }
+
+  .nav-item {
+    @apply w-full lg:w-auto;
+  }
+
+  .nav-link {
+    @apply inline-block whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-emerald-100 lg:block lg:w-auto lg:bg-transparent xl:px-3.5;
+  }
+
   .nav-link-active {
-    @apply text-emerald-400;
+    @apply font-semibold text-emerald-600;
   }
 
   /* 2. Sección Hero */
@@ -149,17 +164,17 @@
     @apply transition hover:text-emerald-400;
   }
 
-  /*==============================================
-  /*Para el texto disponible y btn-agregar
-  /*==============================================
+  /* ==============================================
+     Para el texto disponible y btn-agregar
+     ============================================== */
 
   /* Estilo reusable para el badge de Disponibilidad */
   .badge-disponible {
-    @apply absolute top-3 left-3 bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold px-2.5 py-1 rounded-full z-10 shadow-sm transition-colors duration-200 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 cursor-default;
+    @apply absolute top-3 left-3 z-10 cursor-default rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 shadow-sm transition-colors duration-200 hover:border-indigo-600 hover:bg-indigo-600 hover:text-white;
   }
 
   /* Estilo reusable para el Botón Agregar */
   .btn-agregar {
-    @apply flex-1 bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold py-2.5 px-3 rounded-xl transition-all duration-200 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 flex items-center justify-center gap-1 cursor-pointer;
+    @apply flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2.5 text-xs font-bold text-indigo-700 transition-all duration-200 hover:border-indigo-600 hover:bg-indigo-600 hover:text-white;
   }
 }

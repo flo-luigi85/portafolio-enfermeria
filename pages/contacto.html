@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="../dist/output.css" />
 </head>
 
-<body class="flex min-h-screen flex-col overflow-x-hidden bg-slate-50 text-slate-700 antialiased">
+<body class="body-di">
   <!--Encabezado y Navegación-->
-  <header class="header-contenedor relative">
+  <header class="header-contenedor">
     <div class="header-envuelve">
       <!-- Logotipo del sitio (mas adelante cambio por un logo) -->
       <a href="../index.html" class="logo-marca">
@@ -19,30 +19,32 @@
         CuidadoEnfermero
       </a>
       <!-- Botón de Menú Hamburguesa (Solo visible en celulares) -->
-      <button id="menu-btn" class="md:hidden text-2xl p-2 text-slate-700 focus:outline-none">
+      <button id="menu-btn" class="lg:hidden cursor-pointer text-2xl p-2 text-slate-700 focus:outline-none">
         ☰
       </button>
       <!-- Menu de navegacion -->
-      <nav class="w-full md:w-auto">
+      <nav class="lg:w-auto">
         <!-- hidden md:flex ((oculta la lista en celulares)) -->
         <ul id="menu"
           class="hidden md:flex flex-col md:flex-row items-center justify-center gap-3 py-6 px-6 md:py-0 absolute md:static top-full left-0 w-full bg-white md:bg-transparent shadow-xl md:shadow-none border-b border-emerald-100 md:border-none text-center">
-          <li class="w-full md:w-auto">
+          <li class="w-full lg:w-auto">
             <a href="../index.html" class="nav-link">Inicio</a>
           </li>
-          <li class="w-full md:w-auto">
+          <li class="w-full lg:w-auto">
             <a href="servicios.html" class="nav-link">Servicios</a>
           </li>
-          <li class="w-full md:w-auto">
+          <li class="w-full lg:w-auto">
             <a href="insumos.html" class="nav-link">Insumos</a>
           </li>
-          <li class="w-full md:w-auto">
+          <li class="w-full lg:w-auto">
             <a href="sobre-nosotros.html" class="nav-link">Sobre nosotros</a>
           </li>
-          <li class="w-full md:w-auto">
+          <li class="w-full lg:w-auto">
             <a href="formacion.html" class="nav-link">Formación</a>
           </li>
-          <li class="w-full md:w-auto">
+          <li class="w-full lg:w-auto"><a href="articulos-varios.html" class="nav-link">Artículos Varios</a>
+          </li>
+          <li class="w-full lg:w-auto">
             <a href="contacto.html" class="nav-link nav-link-active">Contacto</a>
           </li>
         </ul>
@@ -178,7 +180,22 @@
       </div>
     </section>
   </main>
-
+  <!-- Barra flotante del Carrito -->
+  <div id="carrito-flotante"
+    class="fixed bottom-4 right-4 bg-slate-900 text-white p-4 rounded-2xl shadow-2xl z-40 flex items-center gap-3 hidden border border-slate-800">
+    <div>
+      <p class="text-xs text-slate-400">Pedido actual:</p>
+      <span id="contador-carrito" class="font-bold text-emerald-400">0 producto(s)</span>
+    </div>
+    <button id="btn-vaciar-carrito" title="Vaciar pedido"
+      class="bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+      Vaciar
+    </button>
+    <button id="btn-enviar-whatsapp"
+      class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+      Enviar pedido por WhatsApp 📱
+    </button>
+  </div>
   <!-- Footer detallado -->
   <footer class="footer-contenedor">
     <div class="mx-auto mb-19 grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-4">
@@ -209,6 +226,7 @@
           <li>
             <a href="formacion.html" class="footer-link">Formación & Títulos</a>
           </li>
+          <li><a href="articulos-varios.html" class="footer-link">Articulos Varios</a></li>
         </ul>
       </div>
       <!-- Columna 3 Especialidades -->
@@ -252,7 +270,8 @@
       <p>Diseñado HTML & Tailwind CSS</p>
     </div>
   </footer>
-  <script src="../js/main.js"></script>
+  <script type="module" src="../js/main.js"></script>
+
 </body>
 
 </html>
