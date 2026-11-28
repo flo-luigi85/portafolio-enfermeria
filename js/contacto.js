@@ -41,15 +41,16 @@ export function iniciarContacto() {
         btnEnviar.disabled = true;
 
         const formData = new FormData(form);
+        formData.set('form-name', 'contacto');
 
         try {
-            const respuesta = await fetch(form.getAttribute('action') || window.location.pathname, {
+            const respuesta = await fetch('/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams(formData).toString(),
             });
 
-            if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
+            if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
 
             estado.classList.remove('hidden', 'text-red-600');
             estado.classList.add('text-emerald-600');
@@ -58,7 +59,7 @@ export function iniciarContacto() {
         } catch (error) {
             estado.classList.remove('hidden', 'text-emerald-600');
             estado.classList.add('text-red-600');
-            estado.textContent = 'Hubo un problema al enviar. Probá enviando por WhatsApp.';
+            estado.textContent = `Error al enviar (${error.message}). Probá enviando por WhatsApp.`;
         } finally {
             btnEnviar.textContent = textoOriginal;
             btnEnviar.disabled = false;
