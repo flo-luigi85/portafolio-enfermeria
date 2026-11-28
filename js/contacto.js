@@ -43,7 +43,7 @@ export function iniciarContacto() {
         const formData = new FormData(form);
 
         try {
-            const respuesta = await fetch('/', {
+            const respuesta = await fetch(form.getAttribute('action') || window.location.pathname, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams(formData).toString(),
