@@ -37,7 +37,7 @@
         </span>
       </a>
       <!-- Botón de Menú Hamburguesa (Solo visible en celulares) -->
-      <button id="menu-btn" class="lg:hidden cursor-pointer text-2xl p-2 text-slate-700 focus:outline-none">
+      <button id="menu-btn" class="menu-btn lg:hidden cursor-pointer text-2xl p-2 text-slate-700 focus:outline-none">
         ☰
       </button>
       <!-- Menu de navegacion -->
@@ -71,29 +71,31 @@
   </header>
 
   <!-- Contenido principal -->
-  <main class="py-12">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-      <!-- Cabecera principal -->
-      <div class="mx-auto mb-16 max-w-3xl text-center">
-        <span
-          class="mb-3 inline-block rounded-full bg-emerald-100 px-3.5 py-1.5 text-sm font-semibold tracking-wider text-emerald-700 uppercase">
+  <main class="grow">
+    <!-- Cabecera principal -->
+    <section class="page-header">
+      <div class="mx-auto max-w-4xl space-y-4 text-center">
+        <span class="page-header-marca mt-3">
           Provisión y Abastecimiento
         </span>
-        <h1 class="mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+        <h1 class="text-3xl font-bold tracking-tight md:text-4xll">
           Insumos Hospitalarios y Descartables
         </h1>
-        <p class="text-base text-slate-600 sm:text-lg">
+        <p class="mx-auto max-w-2xl text-sm text-slate-300 md:text-base">
           Materiales descartables, elementos de enfermería y productos especializados para internación domiciliaria y
           cuidados profesionales.
         </p>
       </div>
+    </section>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-8 mb-2">
+
+
 
       <!-- Categoria insumos con grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-2">
 
         <!-- Inyectables, Vía aérea y descartables -->
-        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-center mb-6">
               <img src="../assets/icons/inyectable.jpg" class="w-12 h-12 object-contain rounded-sm"
@@ -200,13 +202,16 @@
 
       <!-- SECCIÓN CATÁLOGO DE INSUMOS (8 ARTÍCULOS) -->
       <section class="max-w-7xl mx-auto px-4 py-12">
-
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span
-            class="inline-block rounded-full border border-indigo-500/30 bg-indigo-50 px-3 py-1 text-xs font-semibold tracking-wider text-indigo-700 uppercase mb-3">Catálogo
-            de Insumos</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">Productos y Material Hospitalario</h2>
-          <p class="text-slate-600">Elegí las cantidades de cada insumo y armá tu pedido directamente por WhatsApp.</p>
+        <div
+          class="flex flex-col items-center justify-between gap-6 rounded-3xl bg-slate-900 p-8 mb-8 text-center text-white shadow-xl sm:flex-row sm:p-12">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="page-header-marca mt-3 mb-5">Catálogo
+              de Insumos</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Productos y Material Hospitalario
+            </h2>
+            <p class="text-emerald-400">Elegí las cantidades de cada insumo y armá tu pedido directamente por WhatsApp.
+            </p>
+          </div>
         </div>
 
         <!-- Grilla de 8 productos -->
@@ -384,7 +389,7 @@
 
       <!-- Banner CTA / Pedidos por WhatsApp -->
       <div
-        class="flex flex-col items-center justify-between gap-6 rounded-3xl bg-slate-900 p-8 text-center text-white shadow-xl sm:flex-row sm:p-12">
+        class="flex flex-col items-center justify-between gap-6 rounded-3xl bg-slate-900 p-8 mb-8 text-center text-white shadow-xl sm:flex-row sm:p-12">
         <div class="text-left">
           <h3 class="text-xl font-bold sm:text-2xl">
             ¿Necesitás un listado específico de insumos para domicilio?

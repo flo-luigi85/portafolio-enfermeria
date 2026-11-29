@@ -13,28 +13,9 @@
   <!-- Encabezado y Navegación -->
   <header class="header-contenedor">
     <div class="header-envuelve">
-      <!-- Logotipo del sitio en SVG -->
-      <a href="../index.html"
-        class="flex items-center gap-2 text-lg font-bold text-slate-800 transition hover:opacity-90">
-        <!-- Ícono del Logotipo SVG -->
-        <svg class="h-8 w-8 text-emerald-500" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Corazón exterior / Abrazo -->
-          <path
-            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-            fill="currentColor" fill-opacity="0.15" />
-          <!-- Mano de cuidado que abraza -->
-          <path
-            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3c1.55 0 3.03.65 4.09 1.77C19.78 4.29 18.2 4 16.5 4c-1.8 0-3.36.93-4.14 2.33l-.36.65-.36-.65C10.86 4.93 9.3 4 7.5 4c-2.5 0-4.5 2-4.5 4.5 0 3.1 2.8 5.86 7.55 10.15l1.45 1.32.74-.67c.3-.27.6-.54.89-.81l.03.03-.01-.01c-.81-.72-1.63-1.47-2.43-2.22-.5-.46-.66-.88-.52-1.3.16-.48.59-.72 1.14-.64.55.08 1.13.4 1.73.81.42.29.84.58 1.25.84.28.18.52.32.75.43.14.07.28.12.4.15l.07.02.04.01h.02c.41 0 .78-.22.95-.56.12-.24.11-.49-.03-.7-.11-.16-.3-.32-.57-.48-.52-.3-1.12-.66-1.74-.99a16.8 16.8 0 00-2.31-1.07c-.45-.16-.83-.43-1-.87-.19-.48-.12-1 .24-1.34.33-.31.81-.39 1.26-.23.4.15.82.38 1.23.64.44.28.89.59 1.35.86.37.22.75.4 1.13.52.33.1.66.14.97.12.1-.01.21-.02.32-.05v-.01c.28-.08.52-.27.65-.54.14-.28.12-.59-.06-.82-.24-.31-.59-.55-1.01-.73-.55-.24-1.18-.4-1.76-.56-.51-.14-.99-.28-1.42-.48a3.17 3.17 0 01-1.39-1.09c-.27-.37-.4-.82-.4-1.3a2.49 2.49 0 01.37-1.3l.03-.04.02-.03-.01.01.22-.32"
-            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          <!-- Detalle de la campana / manguera del estetoscopio -->
-          <circle cx="12" cy="11.5" r="2.5" stroke="currentColor" stroke-width="1.5" />
-          <path d="M12 14v1.5M10.5 15.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-        </svg>
-
-        <!-- Tipografía personalizada -->
-        <span class="tracking-tight text-slate-900 lg:text-xl">
-          Cuidado<span class="text-emerald-500">Enfermero</span>
-        </span>
+      <a href="../index.html" class="logo-marca">
+        <span class="text-xl">🩺</span>
+        CuidadoEnfermero
       </a>
 
       <button id="menu-btn" class="menu-btn">☰</button>
@@ -54,34 +35,33 @@
   </header>
 
   <!-- Contenido principal -->
-  <main class="grow py-12">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <!-- Cabecera principal -->
-      <div class="mx-auto mb-16 max-w-3xl text-center">
-        <span
-          class="mb-3 inline-block rounded-full bg-emerald-100 px-3.5 py-1.5 text-sm font-semibold tracking-wider text-emerald-700 uppercase">
-          Respaldo Académico y Profesional
-        </span>
-        <h1 class="mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+  <main class="grow">
+    <!-- 1. CABECERA OSCURA UNIFICADA -->
+    <section class="page-header">
+      <div class="mx-auto max-w-4xl space-y-4 text-center">
+        <span class="page-header-marca">Respaldo Académico y Profesional</span>
+        <h1 class="text-2xl font-bold tracking-tight md:text-5xl">
           Formación y Trayectoria
         </h1>
-        <p class="text-base text-slate-600 sm:text-lg">
+        <p class="mx-auto max-w-2xl text-sm text-slate-300 md:text-base">
           Compromiso con la excelencia asistencial, la seguridad del paciente
           y la formación continua basada en evidencia científica y pedagogía
           avanzada.
         </p>
       </div>
+    </section>
 
-      <!-- Perfil Lic. Quispe -->
-      <section class="mb-20 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-        <div class="mb-8 flex flex-col items-start gap-6 border-b border-slate-100 pb-8 md:flex-row md:items-center">
-          <div>
-            <img src="../assets/icons/lic-enfemeria.jpg" alt="Logo Licenciatura en Enfermería"
-              class="h-12 w-20 object-contain" />
-          </div>
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <!-- PERFIL LIC. ROXANA RUTH QUISPE -->
+      <section class="revelar card-elevada mb-16 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
+        <!-- 2. RETRATO CIRCULAR + TÍTULO -->
+        <div
+          class="mb-8 flex flex-col items-center gap-6 border-b border-slate-100 pb-8 text-center md:flex-row md:text-left">
+          <img src="../assets/img/roxana.png" alt="Lic. Roxana Ruth Quispe"
+            class="h-52 w-52 shrink-0 rounded-full object-cover shadow-md ring-4 ring-emerald-500/20" />
 
           <div>
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
               <h2 class="text-2xl font-bold text-slate-900">
                 Lic. Roxana Ruth Quispe
               </h2>
@@ -90,90 +70,253 @@
                 Mat. Nacional Nº 94416 | Mat. Provincial Nº 272147
               </span>
             </div>
-            <p class="mt-1 text-sm text-slate-600">
-              Licenciada en Enfermería, Especialista en Cuidados Críticos del
-              Adulto y Docente.
+            <p class="mt-2 text-sm font-medium text-slate-600">
+              Licenciada en Enfermería · Especialista en Cuidados Críticos del Adulto · Docente
             </p>
           </div>
         </div>
 
-        <!-- Grilla de 3 columnas -->
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-          <!-- Académicos - Grado - Postgrados -->
-          <div>
-            <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
-              <span><img src="../assets/icons/academico.jpg" alt="Logo Académico" class="h-6 w-6" /></span>
+        <!-- Perfil Profesional -->
+        <div class="mb-10 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-6">
+          <h3 class="mb-3 flex items-center gap-2 text-lg font-bold text-slate-900">
+            <span class="text-emerald-600">🩺</span> Perfil Profesional
+          </h3>
+          <div class="space-y-3 text-sm leading-relaxed text-slate-700">
+            <p>
+              Licenciada en Enfermería con formación pedagógica y especialización en
+              <strong>Cuidados Críticos del Adulto</strong>, con sólida experiencia asistencial en
+              unidades de cuidados intensivos. Orientada a brindar una atención integral, segura y
+              humanizada basada en la evidencia científica, el trabajo interdisciplinario y la
+              contención activa de la familia.
+            </p>
+            <p>
+              En el ámbito educativo, integra la práctica clínica con los procesos de enseñanza y
+              aprendizaje, promoviendo el pensamiento crítico, la toma de decisiones fundamentadas
+              y el desarrollo de competencias profesionales comprometidas con la excelencia en salud.
+            </p>
+          </div>
+        </div>
+
+        <!-- Experiencia Laboral y Educación Superior -->
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <!-- Experiencia Asistencial y Docente (7 columnas) -->
+          <div class="lg:col-span-7">
+            <h3 class="mb-5 flex items-center gap-2 text-lg font-bold text-slate-900">
+              <span><img src="../assets/icons/docencia.jpg" alt="Icono Experiencia" class="h-6 w-6" /></span>
+              Experiencia Asistencial y Docente
+            </h3>
+            <ul class="space-y-6 text-sm text-slate-600">
+              <li class="border-l-2 border-emerald-500 pl-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <strong class="text-base text-slate-900">Enfermera en Unidad de Cuidados Intensivos (UCI)</strong>
+                  <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+                    Ago 2025 – Actualidad
+                  </span>
+                </div>
+                <span class="mt-0.5 mb-3 block text-xs font-semibold text-emerald-700">Sanatorio del Oeste</span>
+                <ul class="space-y-2 text-xs leading-relaxed text-slate-600">
+                  <li class="flex items-start gap-2">
+                    <span class="font-bold text-emerald-500">•</span>
+                    <span>Cuidado integral de pacientes críticos y cuidados posoperatorios.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="font-bold text-emerald-500">•</span>
+                    <span>Monitoreo hemodinámico y manejo de equipamiento biomédico (ventiladores, bombas de
+                      infusión).</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="font-bold text-emerald-500">•</span>
+                    <span>Aplicación de protocolos institucionales de prevención de infecciones y seguridad del
+                      paciente.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="font-bold text-emerald-500">•</span>
+                    <span>Coordinación con equipos interdisciplinarios y acompañamiento familiar.</span>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="border-l-2 border-emerald-500 pl-4">
+                <strong class="block text-base text-slate-900">Docente en Enfermería</strong>
+                <span class="mt-0.5 mb-3 block text-xs font-semibold text-emerald-700">Instituto Agustina Bermejo</span>
+                <ul class="space-y-2 text-xs leading-relaxed text-slate-600">
+                  <li class="flex items-start gap-2">
+                    <span class="font-bold text-emerald-500">•</span>
+                    <span>Dictado de clases presenciales y planificación educativa.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="font-bold text-emerald-500">•</span>
+                    <span>Prácticas pedagógicas, observación áulica y proceso de evaluación de estudiantes.</span>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="border-l-2 border-slate-300 pl-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <strong class="text-base text-slate-900">Enfermera en Unidad de Cuidados Intensivos (UCI)</strong>
+                  <span class="text-xs font-medium text-slate-500">2019 – 2025</span>
+                </div>
+                <span class="mt-0.5 block text-xs font-semibold text-slate-500">Clínica Modelo de los Cedros</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Educación Superior (5 columnas) -->
+          <div class="lg:col-span-5">
+            <h3 class="mb-5 flex items-center gap-2 text-lg font-bold text-slate-900">
+              <span><img src="../assets/icons/academico.jpg" alt="Icono Académico" class="h-6 w-6" /></span>
               Educación Superior
             </h3>
             <ul class="space-y-4 text-sm text-slate-600">
-              <li class="border-l-2 border-emerald-500 pl-3">
-                <strong class="block text-slate-900">Especialización en Cuidados Críticos en Adulto</strong>
-                <span>Universidad Favaloro (2026)</span>
+              <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-4">
+                <strong class="block text-slate-900">Especialización en Cuidados Críticos del Adulto</strong>
+                <span class="mt-1 block text-xs text-slate-500">Universidad Favaloro · Marzo 2026</span>
               </li>
-              <li class="border-l-2 border-emerald-500 pl-3">
+              <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-4">
                 <strong class="block text-slate-900">Ciclo Pedagógico en Enfermería</strong>
-                <span>Universidad del Salvador - USAL (2025)</span>
+                <span class="mt-1 block text-xs text-slate-500">Universidad del Salvador (USAL) · Noviembre 2025</span>
               </li>
-              <li class="border-l-2 border-emerald-500 pl-3">
+              <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-4">
                 <strong class="block text-slate-900">Licenciatura en Enfermería</strong>
-                <span>Universidad del Salvador - USAL (2023)</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Experiencia y Docencia -->
-          <div>
-            <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
-              <span><img src="../assets/icons/docencia.jpg" alt="Imagen Docencia" class="h-6 w-6" /></span>
-              Experiencia y Docencia
-            </h3>
-            <ul class="space-y-4 text-sm text-slate-600">
-              <li class="border-l-2 border-slate-300 pl-3">
-                <strong class="block text-slate-900">Docente en Enfermería</strong>
-                <span>Instituto Agustina Bermejo (Prácticas pedagógicas, clases y
-                  evaluación)</span>
-              </li>
-              <li class="border-l-2 border-slate-300 pl-3">
-                <strong class="block text-slate-900">Enfermera UCI</strong>
-                <span>Sanatorio del Oeste (Ago 2025 - Presente) | Clínica Modelo
-                  de los Cedros (2019 - 2025)</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Certificaciones -->
-          <div>
-            <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
-              <span><img src="../assets/icons/capacitaciones.jpg" alt="Imagen Capacitación" class="h-6 w-6" /></span>
-              Capacitaciones Destacadas
-            </h3>
-            <ul class="space-y-2 text-xs text-slate-600">
-              <li class="rounded-lg border border-slate-100 bg-slate-50 p-2.5">
-                <strong>Ventilación Mecánica</strong> (60hs, 2026)
-              </li>
-              <li class="rounded-lg border border-slate-100 bg-slate-50 p-2.5">
-                <strong>Curso de IA en la Salud</strong> (66hs, 2026)
-              </li>
-              <li class="rounded-lg border border-slate-100 bg-slate-50 p-2.5">
-                <strong>Liderazgo, Oratoria y Comunicación</strong> (40hs, 2026)
-              </li>
-              <li class="rounded-lg border border-slate-100 bg-slate-50 p-2.5">
-                <strong>Electrocardiograma y Emergentología</strong> (40hs, 2025)
+                <span class="mt-1 block text-xs text-slate-500">Universidad del Salvador (USAL) · Noviembre 2023</span>
               </li>
             </ul>
           </div>
         </div>
+
+        <!-- 3. CERTIFICACIONES Y CURSOS DESPLEGABLES -->
+        <div class="mt-10 border-t border-slate-200 pt-8">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900">
+              <span><img src="../assets/icons/capacitaciones.jpg" alt="Icono Capacitaciones" class="h-6 w-6" /></span>
+              Certificaciones, Cursos y Jornadas
+            </h3>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+              16 acreditaciones
+            </span>
+          </div>
+
+          <ul class="grid grid-cols-1 gap-3 text-xs leading-relaxed text-slate-700 sm:grid-cols-2">
+            <!-- 6 cursos principales visibles por defecto -->
+            <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso de Ventilación Mecánica</strong> — 60 hs (Jul. 2026)
+            </li>
+            <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso de IA en la Salud</strong> — 66 hs (Sep. 2026)
+            </li>
+            <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso de Terapia Intensiva</strong> — 48 hs (Ago. 2018)
+            </li>
+            <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso de Electrocardiograma</strong> — 48 hs (Dic. 2019)
+            </li>
+            <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso de Emergentología</strong> — 48 hs (Nov. 2018)
+            </li>
+            <li class="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Triage en Servicios de Enfermería</strong> — 20 hs (Nov. 2025)
+            </li>
+
+            <!-- 10 cursos adicionales ocultos hasta hacer clic en el botón -->
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Habilidades Blandas</strong> — 40 hs (Sep. 2026)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">IV Jornada de Donación y Trasplante de Órganos</strong> — 4 hs (Ago. 2026)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso de Enfermería Oncológica</strong> — 20 hs (May. 2026)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso de Obtención de Tejido Ocular</strong> — 50 hs (Abr. 2026)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Curso Práctico de Liderazgo, Oratoria y Comunicación</strong> — 40 hs (Feb.
+              2026)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Congreso Internacional de Enfermería:</strong> Innovación y Liderazgo en la
+              Era Digital y Humana (2026)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Jornada de Enfermería:</strong> Transformando la Enfermería, Nuevas
+              Perspectivas y Prácticas (2025)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Taller de Estilo de Vida Saludable:</strong> Beneficios Físicos,
+              Nutricionales y Psicológicos (Sep. 2019)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Taller de Seguridad y Derechos de los Pacientes</strong> (Abr. 2019)
+            </li>
+            <li class="curso-extra hidden rounded-xl border border-slate-200/70 bg-slate-50 p-3.5">
+              <strong class="text-slate-900">Taller de Alimentación Enteral y Manejo de Complicaciones</strong> (Sep.
+              2017)
+            </li>
+          </ul>
+
+          <div class="mt-6 text-center">
+            <button id="btn-toggle-cursos" type="button"
+              class="cursor-pointer rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100">
+              Ver las 16 certificaciones y cursos ▼
+            </button>
+          </div>
+        </div>
+
+        <!-- Habilidades Clínicas y Pedagógicas -->
+        <div class="mt-10 border-t border-slate-200 pt-8">
+          <h3 class="mb-5 flex items-center gap-2 text-lg font-bold text-slate-900">
+            <span class="text-emerald-600">✦</span> Habilidades Clínicas y Pedagógicas
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            <span
+              class="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800">
+              Manejo de pacientes en estado crítico
+            </span>
+            <span
+              class="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800">
+              Lectura e interpretación de electrocardiogramas
+            </span>
+            <span
+              class="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800">
+              Supervisión de prácticas clínicas
+            </span>
+            <span
+              class="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800">
+              Integración teórico-práctica
+            </span>
+            <span
+              class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700">
+              Planificación y organización de contenido educativo
+            </span>
+            <span
+              class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700">
+              Evaluación de material educativo
+            </span>
+            <span
+              class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700">
+              Comunicación efectiva y pedagógica con pacientes, familias y estudiantes
+            </span>
+            <span
+              class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700">
+              Trabajo en equipo interdisciplinario
+            </span>
+            <span
+              class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-xs font-medium text-slate-700">
+              Manejo de Office y sistemas informáticos de salud
+            </span>
+          </div>
+        </div>
       </section>
 
-      <!-- Perfil Luis Fernando Flores -->
-      <section class="mb-16 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-        <div class="mb-8 flex flex-col items-start gap-6 border-b border-slate-100 pb-8 md:flex-row md:items-center">
+      <!-- PERFIL LUIS FERNANDO FLORES -->
+      <section class="revelar card-elevada mb-16 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
+        <div
+          class="mb-8 flex flex-col items-center gap-6 border-b border-slate-100 pb-8 text-center md:flex-row md:text-left">
+          <img src="../assets/img/flo2.jpg" alt="Luis Fernando Flores"
+            class="h-52 w-52 shrink-0 rounded-full object-cover shadow-md ring-4 ring-emerald-500/20" />
           <div>
-            <img src="../assets/icons/logo-flores2.jpg" alt="Logo Luis Fernando Flores"
-              class="h-12 w-12 object-contain" />
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
               <h2 class="text-2xl font-bold text-slate-900">
                 Luis Fernando Flores
               </h2>
@@ -182,9 +325,8 @@
                 Título en Trámite (UAI)
               </span>
             </div>
-            <p class="mt-1 text-sm text-slate-600">
-              Enfermero Universitario - Formación orientada a la excelencia en
-              el cuidado asistencial.
+            <p class="mt-2 text-sm font-medium text-slate-600">
+              Enfermero Universitario · Atención Domiciliaria y Gestión de Insumos Hospitalarios
             </p>
           </div>
         </div>
@@ -221,7 +363,7 @@
 
       <!-- Validación -->
       <div
-        class="flex flex-col items-center justify-between gap-6 rounded-3xl bg-slate-900 p-8 text-center text-white shadow-xl sm:flex-row sm:p-12">
+        class="revelar flex flex-col items-center justify-between gap-6 rounded-3xl bg-slate-900 p-8 text-center text-white shadow-xl sm:flex-row sm:p-12">
         <div class="text-left">
           <h3 class="text-xl font-bold sm:text-2xl">
             ¿Requerís validación de antecedentes o matrículas?
@@ -239,7 +381,7 @@
     </div>
   </main>
 
-  <!-- Barra flotante del Carrito con Resumen Desplegable -->
+  <!-- Barra flotante del Carrito (a la izquierda para no tapar Netlify) -->
   <div id="carrito-flotante"
     class="fixed bottom-4 left-4 z-40 hidden w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-slate-800 bg-slate-900 text-white shadow-2xl">
     <div id="panel-detalle-carrito" class="hidden border-b border-slate-800 p-4">

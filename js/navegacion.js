@@ -1,17 +1,34 @@
+
+
 export function iniciarNavegacion() {
-    const btnMenu = document.getElementById('menu-btn');
-    const menuNavegacion = document.getElementById('menu');
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
 
-    if (!btnMenu || !menuNavegacion) return;
+    if (!menuBtn || !menu) return;
 
-    btnMenu.addEventListener('click', () => {
-        menuNavegacion.classList.toggle('hidden');
+    menuBtn.addEventListener('click', () => {
+        const estaAbierto = menu.classList.contains('nav-menu')
+            ? menu.classList.toggle('abierto')
+            : !menu.classList.toggle('hidden');
+
+        if (!menu.classList.contains('nav-menu')) {
+            menu.classList.toggle('flex', estaAbierto);
+        }
+
+        // Resalta el botón hamburguesa en esmeralda mientras el menú está abierto
+        menuBtn.classList.toggle('bg-emerald-100', estaAbierto);
+        menuBtn.classList.toggle('text-emerald-700', estaAbierto);
     });
 
-    // Cierra el menú móvil automáticamente al tocar cualquier enlace
-    menuNavegacion.addEventListener('click', (e) => {
-        if (e.target.closest('a') && !menuNavegacion.classList.contains('hidden')) {
-            menuNavegacion.classList.add('hidden');
-        }
+    menu.querySelectorAll('a').forEach((enlace) => {
+        enlace.addEventListener('click', () => {
+            if (window.innerWidth < 1024) {
+                menu.classList.remove('abierto', 'flex');
+                if (!menu.classList.contains('nav-menu')) {
+                    menu.classList.add('hidden');
+                }
+                menuBtn.classList.remove('bg-emerald-100', 'text-emerald-700');
+            }
+        });
     });
 }
